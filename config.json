@@ -1,0 +1,7 @@
+{
+  "fecha_referencia": "2026-11-28",
+  "fecha_actualizacion": "2026-12-01",
+  "carrocerias_alcance": ["SUV", "Crossover", "Hatchback"],
+  "precio_min_usd": 5000,
+  "precio_max_usd": 300000
+}

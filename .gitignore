@@ -1,0 +1,5 @@
+salida/
+_site/
+__pycache__/
+*.pyc
+.pytest_cache/

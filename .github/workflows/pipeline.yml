@@ -1,0 +1,56 @@
+name: Pipeline dashboard (CI + CD)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias (scikit-learn con la versión del modelo)
+        run: |
+          pip install -r requirements.txt
+          pip install "scikit-learn==$(python -c "import json;print(json.load(open('modelos/metadata_modelo.json'))['versiones']['scikit-learn'])")"
+      - name: Pruebas del validador
+        run: python -m pytest -q
+      - name: Validar lote de entrada
+        run: python scripts/validar_lote.py lotes
+      - name: Procesar datos y aplicar el modelo
+        run: python scripts/procesar_lote.py lotes salida
+      - name: Generar archivos del dashboard
+        run: |
+          mkdir -p _site
+          cp -r index.html css js _site/
+          python scripts/generar_datos_dashboard.py salida _site/data
+      - name: Informe de Evidently
+        continue-on-error: true
+        run: python scripts/informe_evidently.py salida _site/evidently
+      - name: Regenerar indicadores (enlace a Evidently si existe)
+        run: python scripts/generar_datos_dashboard.py salida _site/data
+      - name: Registrar commit publicado
+        run: echo "{\"commit\":\"$GITHUB_SHA\",\"fecha\":\"$(date -u +%FT%TZ)\"}" > _site/version.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: ci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

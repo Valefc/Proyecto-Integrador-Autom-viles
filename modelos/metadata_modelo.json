@@ -1,0 +1,175 @@
+{
+  "fecha_generacion": "2026-12-01T14:01:14",
+  "variable_objetivo": "precio_lista_usd",
+  "unidad": "USD",
+  "algoritmo": "Random Forest",
+  "parametros": {
+    "reg__max_depth": 3,
+    "reg__min_samples_leaf": 2,
+    "reg__n_estimators": 400
+  },
+  "prueba": {
+    "Modelo final (Random Forest)": {
+      "MAE_usd": 8523.21,
+      "RMSE_usd": 9727.01,
+      "MAPE_%": 25.54,
+      "R2": -2.03,
+      "%_error_<=10%": 13.64
+    },
+    "Referencia 1: mediana global": {
+      "MAE_usd": 4859.55,
+      "RMSE_usd": 5596.69,
+      "MAPE_%": 15.05,
+      "R2": -0.0,
+      "%_error_<=10%": 31.82
+    },
+    "Referencia 2: mediana por tipo de motor": {
+      "MAE_usd": 8744.24,
+      "RMSE_usd": 10000.76,
+      "MAPE_%": 29.39,
+      "R2": -2.2,
+      "%_error_<=10%": 7.58
+    }
+  },
+  "dejar_un_modelo_fuera": {
+    "Modelo final (Random Forest)": {
+      "MAE_usd": 6841.8,
+      "RMSE_usd": 7911.62,
+      "MAPE_%": 20.17,
+      "R2": 0.46,
+      "%_error_<=10%": 20.67
+    },
+    "Referencia 1: mediana global": {
+      "MAE_usd": 9900.7,
+      "RMSE_usd": 11597.73,
+      "MAPE_%": 30.85,
+      "R2": -0.17,
+      "%_error_<=10%": 19.67
+    },
+    "Referencia 2: mediana por tipo de motor": {
+      "MAE_usd": 13045.38,
+      "RMSE_usd": 14430.9,
+      "MAPE_%": 44.41,
+      "R2": -0.81,
+      "%_error_<=10%": 3.0
+    }
+  },
+  "mejora_vs_mejor_referencia_prueba_pct": -75.4,
+  "mejora_vs_mejor_referencia_dejar_uno_fuera_pct": 30.9,
+  "correlacion_real_predicho_dejar_uno_fuera": 0.701,
+  "modelo_util_como_guia": false,
+  "veredicto": "resultado mixto: mejora al dejar un modelo fuera, pero no supera a la referencia en la prueba; usar con mucha cautela",
+  "n_filas_con_precio": 300,
+  "n_modelos_independientes": 14,
+  "precio_vs_esperado_por_empresa_pct": {
+    "Imcruz": 11.6,
+    "Taiyo Motors": -5.4
+  },
+  "predictoras": [
+    "tipo_motor_limpio",
+    "carroceria",
+    "segmento",
+    "transmision_limpia",
+    "traccion_grupo",
+    "condicion_precio",
+    "tapiceria",
+    "climatizador",
+    "anio_modelo",
+    "plazas",
+    "potencia_hp",
+    "torque_nm",
+    "maletero_litros",
+    "largo_mm",
+    "ancho_mm",
+    "alto_mm",
+    "distancia_ejes_mm",
+    "peso_kg",
+    "altura_libre_mm",
+    "n_airbags",
+    "n_funciones_adas",
+    "pantalla_pulgadas",
+    "aro_pulgadas",
+    "n_parlantes",
+    "n_equipamiento",
+    "garantia_anios",
+    "colores_disponibles",
+    "camara_360",
+    "techo_panoramico",
+    "carplay_android_auto",
+    "carga_inalambrica",
+    "llave_inteligente",
+    "faros_led",
+    "rieles_techo",
+    "sensores_delanteros"
+  ],
+  "tipos_predictoras": {
+    "tipo_motor_limpio": "cat",
+    "carroceria": "cat",
+    "segmento": "cat",
+    "transmision_limpia": "cat",
+    "traccion_grupo": "cat",
+    "condicion_precio": "cat",
+    "tapiceria": "cat",
+    "climatizador": "cat",
+    "anio_modelo": "num",
+    "plazas": "num",
+    "potencia_hp": "num",
+    "torque_nm": "num",
+    "maletero_litros": "num",
+    "largo_mm": "num",
+    "ancho_mm": "num",
+    "alto_mm": "num",
+    "distancia_ejes_mm": "num",
+    "peso_kg": "num",
+    "altura_libre_mm": "num",
+    "n_airbags": "num",
+    "n_funciones_adas": "num",
+    "pantalla_pulgadas": "num",
+    "aro_pulgadas": "num",
+    "n_parlantes": "num",
+    "n_equipamiento": "num",
+    "garantia_anios": "num",
+    "colores_disponibles": "num",
+    "camara_360": "bin",
+    "techo_panoramico": "bin",
+    "carplay_android_auto": "bin",
+    "carga_inalambrica": "bin",
+    "llave_inteligente": "bin",
+    "faros_led": "bin",
+    "rieles_techo": "bin",
+    "sensores_delanteros": "bin"
+  },
+  "min_disponibilidad": 0.8,
+  "separacion": {
+    "entrenamiento": [
+      "Geely EX2",
+      "JAC E30X",
+      "Deepal S05",
+      "Nissan X-Trail e-POWER",
+      "Renault Kardian",
+      "Suzuki Swift",
+      "Nissan Kicks",
+      "Mazda CX-5",
+      "Suzuki Fronx"
+    ],
+    "validacion": [
+      "Nissan X-Trail",
+      "Subaru Crosstrek"
+    ],
+    "prueba": [
+      "Geely EX5",
+      "Nissan Kicks Play",
+      "Changan CS55 Plus IDD"
+    ],
+    "semilla": 42
+  },
+  "versiones": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  },
+  "advertencia": "Modelo entrenado con pocos modelos de vehículo; usar solo como guía de revisión comercial."
+}
