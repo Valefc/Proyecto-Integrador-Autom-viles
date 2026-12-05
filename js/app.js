@@ -36,13 +36,14 @@ function init() {
   $$('nav button').forEach(b => b.onclick = () => { $$('nav button').forEach(x => x.classList.toggle('on', x === b)); $$('.tab').forEach(t => t.classList.toggle('on', t.id === b.dataset.tab)); window.scrollTo({ top: $('#panel').offsetTop, behavior: 'smooth' }); renderAll() });
   const mp = mean(pv(D)), ok = IND.todos && Math.abs(mp - IND.todos.precio_medio) < 0.5;
   $('#valid').textContent = ok ? ' ✔ Validado: precio medio JS = Python' : ' ⚠ El precio medio de JS no coincide con indicadores.json';
+  fetch('evidently/informe_evidently.html', { method: 'HEAD' }).then(r => { const ok = r.ok; $('#evb').style.display = ok ? 'inline-block' : 'none'; $('#evc').innerHTML = '<h3>Monitoreo de datos (Evidently)</h3>' + (ok ? '<p>Compara la captura inicial con la actualización: cobertura y distribuciones.</p><a class="btn" target="_blank" rel="noopener" href="evidently/informe_evidently.html">📊 Abrir informe en una pestaña nueva</a>' : '<p class="m">Informe aún no disponible: se genera al procesar la captura de actualización (escenario 2).</p>') }).catch(() => { $('#evc').innerHTML = '<h3>Monitoreo de datos (Evidently)</h3><p class="m">No se pudo comprobar el informe.</p>' });
   initT2(); initT3(); initT4(); renderAll();
 }
 const filt = () => D.filter(r => Object.entries(FILT).every(([k, c]) => { const v = $('#f-' + k).value; return !v || String(r[c]) === v }));
 function renderAll() {
   const R = filt(); $('#sin').hidden = R.length > 0; $('#nfil').textContent = ` ${R.length} de ${D.length} registros`;
   const s = R.filter(r => r.tipo_registro === 'sintetico').length, a = $('#aviso');
-  a.hidden = !s; a.textContent = `Advertencia metodológica: No todos los datos pertenecen a observaciones verificadas del mercado.`;
+  a.hidden = !s; a.textContent = `Advertencia metodológica: ${s} de ${R.length} registros filtrados son SINTÉTICOS (${fm(s / R.length * 100)}%). No son observaciones verificadas del mercado; use el filtro tipo = real para ver evidencia de mercado.`;
   r1(R); r2(); r3(); r4();
   $('#src').innerHTML = srcHtml();
 }
@@ -50,7 +51,7 @@ const st = rows => { const v = pv(rows); return { n: rows.length, mean: mean(v),
 function r1(R) {
   const A = st(R), Re = st(R.filter(r => r.tipo_registro === 'real'));
   const K = [['Vehículos analizados', 'n', 0, 'Conteo de filas filtradas'], ['Precio promedio de lista (USD)', 'mean', 1, 'Suma de precios válidos / registros con precio válido'], ['Precio mínimo (USD)', 'min', 1, 'Mínimo de precio_lista_usd válido'], ['Precio máximo (USD)', 'max', 1, 'Máximo de precio_lista_usd válido'], ['Marcas', 'marcas', 0, 'Marcas distintas'], ['Modelos', 'mod', 0, 'Marca + modelo distintos']];
-  $('#kpis').innerHTML = K.map(([l, k, u, f]) => `<div class="card kpi" title="${f}"><small>${l}</small><b>${u ? usd(A[k]) : fm(A[k])}</b></div>`).join('');
+  $('#kpis').innerHTML = K.map(([l, k, u, f]) => `<div class="card kpi" title="${f}"><small>${l}</small><b>${u ? usd(A[k]) : fm(A[k])}</b><small>Solo reales: ${u ? usd(Re[k]) : fm(Re[k])}</small></div>`).join('');
   const V = R.filter(price), gm = grp(V, r => r.marca), mm = Object.entries(gm).map(([k, v]) => [k, mean(pv(v)), v.length]).sort((a, b) => a[1] - b[1]);
   mk('c1', { type: 'bar', data: { labels: mm.map(x => x[0]), datasets: [{ label: 'Precio promedio (USD)', data: mm.map(x => x[1]), backgroundColor: '#1f4fd8' }] }, options: { indexAxis: 'y', plugins: { tooltip: { callbacks: { afterLabel: c => 'Vehículos: ' + mm[c.dataIndex][2] } } } } });
   const bars = (id, k) => { const c = Object.entries(grp(R, r => r[k])).map(([a, v]) => [a, v.length]).sort((a, b) => b[1] - a[1]); mk(id, { type: 'bar', data: { labels: c.map(x => x[0]), datasets: [{ label: 'Vehículos', data: c.map(x => x[1]), backgroundColor: PAL }] }, options: { plugins: { legend: { display: false } } } }) };
