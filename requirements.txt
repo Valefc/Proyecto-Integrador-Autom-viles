@@ -1,11 +1,8 @@
-
+# scikit-learn se instala aparte, con la MISMA versión del Colab (la lee el workflow de modelos/metadata_modelo.json)
 pandas
 numpy
 scipy
 joblib
 openpyxl
 pytest
-evidently
-
-# scikit-learn se instala aparte, con la MISMA versión del Colab 
-# pip install scikit-learn==1.6.1
+evidently==0.7.23

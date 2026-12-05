@@ -37,6 +37,13 @@ jobs:
       - name: Informe de Evidently
         continue-on-error: true
         run: python scripts/informe_evidently.py salida _site/evidently
+      - name: Respaldo del informe (si Evidently no se generó en esta ejecución)
+        run: |
+          if [ ! -f _site/evidently/informe_evidently.html ] && [ -f evidently/informe_evidently.html ]; then
+            mkdir -p _site/evidently
+            cp evidently/informe_evidently.html _site/evidently/
+            echo "Se usó el informe guardado en el repositorio (carpeta evidently/)."
+          fi
       - name: Regenerar indicadores (enlace a Evidently si existe)
         run: python scripts/generar_datos_dashboard.py salida _site/data
       - name: Registrar commit publicado
