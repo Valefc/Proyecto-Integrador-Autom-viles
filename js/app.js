@@ -43,7 +43,7 @@ const filt = () => D.filter(r => Object.entries(FILT).every(([k, c]) => { const 
 function renderAll() {
   const R = filt(); $('#sin').hidden = R.length > 0; $('#nfil').textContent = ` ${R.length} de ${D.length} registros`;
   const s = R.filter(r => r.tipo_registro === 'sintetico').length, a = $('#aviso');
-  a.hidden = !s; a.textContent = `Advertencia metodológica: ${s} de ${R.length} registros filtrados son SINTÉTICOS (${fm(s / R.length * 100)}%). No son observaciones verificadas del mercado; use el filtro tipo = real para ver evidencia de mercado.`;
+  a.hidden = !s; a.textContent = `Advertencia metodológica: No son observaciones verificadas del mercado`;
   r1(R); r2(); r3(); r4();
   $('#src').innerHTML = srcHtml();
 }
